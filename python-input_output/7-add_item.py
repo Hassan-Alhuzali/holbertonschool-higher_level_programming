@@ -1,33 +1,16 @@
 #!/usr/bin/python3
-"""
-Loads a Python object from a JSON file
-"""
+"""Script that adds all arguments to a Python list and saves them."""
 
+import sys
+save_to_json_file = __import__('5-save_to_json_file').save_to_json_file
+load_from_json_file = __import__('6-load_from_json_file').load_from_json_file
 
-def load_from_json_file(filename):
-    """
-    Loads a Python object from a JSON file
-    """
-    import json
-    with open(filename, 'r') as f:
-        return json.load(f)
+filename = "add_item.json"
 
+try:
+    my_list = load_from_json_file(filename)
+except FileNotFoundError:
+    my_list = []
 
-def add_item(filename, item):
-    """
-    Adds an item to a JSON file
-    """
-    import json
-    with open(filename, 'w') as f:
-        json.dump(item, f)
-
-
-if __name__ == '__main__':
-    import sys
-    if len(sys.argv) != 3:
-        print("Usage: {} <filename> <item>".format(sys.argv[0]))
-        sys.exit(1)
-    filename = sys.argv[1]
-    item = sys.argv[2]
-    add_item(filename, item)
-    print("Item added to {}".format(filename))
+my_list.extend(sys.argv[1:])
+save_to_json_file(my_list, filename)
